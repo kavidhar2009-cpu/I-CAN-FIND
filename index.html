@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindIt — Lost & Found</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">⌕</span> FindIt</a>
+  <nav><a href="#browse">Browse</a><a href="#post">Post item</a><a href="#questions">Community</a></nav>
+  <div id="accountArea"><button class="btn outline" id="loginOpen">Login</button><button class="btn" id="registerOpen">Create account</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">LOST SOMETHING? FOUND SOMETHING?</span>
+      <h1>Lost it. Found it.<br><em>Bring it home.</em></h1>
+      <p>A community-powered place to report missing belongings, share found items and help them return to their owners.</p>
+      <div class="hero-actions"><a class="btn" href="#post">Post an item</a><a class="btn outline light" href="#browse">Find an item</a></div>
+    </div>
+    <div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="floating-card"><span class="tag">FOUND</span><div class="bag">🎒</div><b>Blue backpack</b><small>Near college library</small><span class="spark">✦</span></div><div class="pin">⌖</div></div>
+  </section>
+
+  <section class="stats"><div><b>01</b><span>Post a lost or found item</span></div><div><b>02</b><span>Connect with the community</span></div><div><b>03</b><span>Confirm when it’s returned</span></div></section>
+
+  <section class="section" id="browse"><div class="section-head"><div><span class="eyebrow">COMMUNITY LISTINGS</span><h2>Explore items</h2></div><span class="muted">Find a listing that looks familiar</span></div>
+    <div class="filters"><input id="search" placeholder="Search item, description or location…"><select id="typeFilter"><option value="">All listings</option><option value="lost">Lost items</option><option value="found">Found items</option></select><button class="btn" id="searchBtn">Search</button></div>
+    <div id="posts" class="post-grid"><p class="muted">Loading listings…</p></div>
+  </section>
+
+  <section class="section post-section" id="post"><div class="section-head"><div><span class="eyebrow">HELP SOMEONE FIND IT</span><h2>Share an item</h2></div><span class="muted">A clear photo makes a big difference</span></div>
+    <form id="postForm" class="panel form-grid">
+      <label>Listing type<select name="type" required><option value="lost">I lost an item</option><option value="found">I found an item</option></select></label>
+      <label>Item name<input name="title" required placeholder="e.g. Black wallet"></label>
+      <label class="wide">Description<textarea name="description" required placeholder="Describe the item, colour, brand or any identifying details"></textarea></label>
+      <label>Where was it lost/found?<input name="location" required placeholder="e.g. College library"></label>
+      <label>Contact number (optional)<input name="contact" placeholder="Phone number"></label>
+      <label class="wide">Item photo <input name="image" type="file" accept="image/*" capture="environment"><small class="hint">On a phone, choose Camera to take a new photo. Max 5 MB.</small></label>
+      <div class="wide"><button class="btn">Publish listing</button></div>
+    </form>
+  </section>
+
+  <section class="section community" id="questions"><div class="section-head"><div><span class="eyebrow">ASK THE COMMUNITY</span><h2>Missing something?</h2></div><span class="muted">Post a question so others can help</span></div>
+    <form id="questionForm" class="panel question-form"><textarea name="message" required placeholder="Example: Has anyone seen a blue water bottle near the auditorium?"></textarea><input name="location" placeholder="Last seen location (optional)"><button class="btn">Post question</button></form>
+    <div id="questionsList" class="questions-list"></div>
+  </section>
+  <section class="section private-area" id="myArea"><div class="section-head"><div><span class="eyebrow">YOUR ACCOUNT</span><h2>My activity</h2></div><button class="btn outline" id="logoutBtn">Log out</button></div><div id="notifications"></div><h3>Claims on your listings</h3><div id="claims"></div></section>
+</main>
+<footer><a class="brand" href="#">⌕ FindIt</a><span>Helping lost belongings find their way home.</span><small>Be safe: meet in a public place and verify ownership before handing over an item.</small></footer>
+
+<div class="modal hidden" id="authModal"><div class="modal-card"><button class="close" id="modalClose">×</button><span class="eyebrow">WELCOME TO FINDIT</span><h2 id="authTitle">Login</h2><form id="authForm"><div id="nameField" class="hidden"><label>Full name<input name="name" placeholder="Your name"></label></div><label>Email<input name="email" type="email" required placeholder="you@example.com"></label><div id="phoneField" class="hidden"><label>Phone (optional)<input name="phone" placeholder="Contact number"></label></div><label>Password<input name="password" type="password" minlength="6" required placeholder="At least 6 characters"></label><button class="btn full" id="authSubmit">Login</button></form><p class="switch-auth" id="switchAuth">New here? <a href="#">Create an account</a></p><p class="error" id="authError"></p></div></div>
+<div class="modal hidden" id="claimModal"><div class="modal-card"><button class="close" id="claimClose">×</button><span class="eyebrow">CONTACT THE LISTING OWNER</span><h2>Is this your item?</h2><p class="muted">Tell the poster why you think this item belongs to you. The owner will receive a notification.</p><form id="claimForm"><input type="hidden" name="postId"><textarea name="message" placeholder="Describe a detail that can help verify ownership"></textarea><button class="btn full">Send ownership claim</button></form><p class="error" id="claimError"></p></div></div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
